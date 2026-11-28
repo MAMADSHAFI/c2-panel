@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>C2 Panel</title>
+    <style>
+        body { background: #111; color: #0f0; font-family: monospace; display: flex; }
+        #sidebar { width: 200px; border-right: 1px solid #333; padding: 10px; }
+        #main { flex: 1; display: flex; flex-direction: column; }
+        #terminal { flex: 1; overflow-y: auto; padding: 10px; background: #000; white-space: pre-wrap; }
+        #input { display: flex; }
+        #cmd { flex: 1; background: #111; color: #0f0; border: none; border-top: 1px solid #333; padding: 10px; font-family: monospace; }
+        #screenshot { max-height: 300px; border: 1px solid #333; margin-top: 10px; }
+        .agent-item { cursor: pointer; padding: 5px; margin: 5px 0; border: 1px solid #333; }
+        .agent-item:hover { background: #222; }
+        .agent-item.active { background: #0f0; color: #000; }
+    </style>
+</head>
+<body>
+    <div id="sidebar">
+        <h3>Agents</h3>
+        <div id="agent-list"></div>
+        <button onclick="refreshAgents()">Refresh</button>
+    </div>
+    <div id="main">
+        <div id="terminal"></div>
+        <input id="cmd" type="text" placeholder="Enter command..." autofocus>
+        <img id="screenshot" src="" style="display:none;">
+    </div>
+
+    <script>
+        let ws = new WebSocket("ws://" + location.host + "/ws/panel");
+        let currentTarget = null;
+
+        ws.onmessage = (event) => {
+            let msg = JSON.parse(event.data);
+            if (msg.type === "agents") {
+                let list = document.getElementById("agent-list");
+                list.innerHTML = "";
+                msg.agents.forEach(id => {
+                    let div = document.createElement("div");
+                    div.className = "agent-item";
+                    div.textContent = id;
+                    div.onclick = () => { currentTarget = id; document.querySelectorAll('.agent-item').forEach(e => e.classList.remove('active')); div.classList.add('active'); };
+                    list.appendChild(div);
+                });
+            } else if (msg.type === "screenshot") {
+                let img = document.getElementById("screenshot");
+                img.src = "data:image/png;base64," + msg.data;
+                img.style.display = "block";
+            }
+        };
+
+        document.getElementById("cmd").addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                let cmd = e.target.value;
+                e.target.value = "";
+                if (currentTarget) {
+                    ws.send(JSON.stringify({ type: "command", target: currentTarget, cmd: cmd }));
+                }
+            }
+        });
+
+        function refreshAgents() {
+            ws.send(JSON.stringify({ type: "list" }));
+        }
+    </script>
+</body>
+</html>
