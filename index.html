@@ -261,7 +261,7 @@
     .trust-item strong { display: block; font-size: 12px; font-weight: 800; }
     .trust-item small { display: block; margin-top: 1px; color: var(--muted); font-size: 10px; }
 
-    .section { margin: 0 0 39px; }
+    .section { margin: 0 0 39px; scroll-margin-top: 170px; }
     .section-head {
       display: flex; align-items: end; justify-content: space-between; gap: 14px;
       margin-bottom: 17px;
@@ -291,16 +291,48 @@
     }
     .product-media img { width: 100%; height: 100%; object-fit: contain; padding: 13px; transition: transform .3s ease; }
     .product-card:hover .product-media img { transform: scale(1.045); }
+    /* Keep the discount badge and favorite button in separate corners. */
+    .product-overlays {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      z-index: 4;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      direction: ltr;
+      pointer-events: none;
+    }
     .discount-badge {
-      position: absolute; top: 10px; right: 10px; z-index: 2;
-      min-width: 43px; padding: 3px 8px; border-radius: 8px;
-      color: #fff; background: var(--pink); font-size: 11px; font-weight: 800; text-align: center;
+      position: static;
+      flex: 0 0 auto;
+      min-width: 43px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      color: #fff;
+      background: var(--pink);
+      font-size: 11px;
+      font-weight: 800;
+      text-align: center;
+      pointer-events: auto;
     }
     .heart-btn {
-      position: absolute; top: 9px; left: 9px; z-index: 2;
-      width: 31px; height: 31px; display: grid; place-items: center;
-      border: 1px solid #f0ebf0; border-radius: 50%; color: #938b96; background: rgba(255,255,255,.94);
+      position: static;
+      flex: 0 0 31px;
+      width: 31px;
+      height: 31px;
+      display: grid;
+      place-items: center;
+      margin-top: 0;
+      border: 1px solid #f0ebf0;
+      border-radius: 50%;
+      color: #938b96;
+      background: rgba(255,255,255,.97);
+      box-shadow: 0 2px 8px rgba(30,20,35,.07);
       transition: .2s ease;
+      pointer-events: auto;
     }
     .heart-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; }
     .heart-btn.active { color: var(--pink); border-color: #f5bdd3; background: #fff0f6; }
@@ -495,6 +527,58 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+
+    .discount-badge { left: 10px; right: auto; }
+    .hero-action-row { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin-top:18px; }
+    .countdown-label { color:#e7d9e4; font-size:10px; }
+    .countdown { display:flex; align-items:center; gap:5px; direction:ltr; }
+    .countdown b { color:#ff8dbb; font-size:16px; }
+    .time-box { min-width:39px; padding:3px 6px; border:1px solid rgba(255,255,255,.2); border-radius:7px; background:rgba(255,255,255,.09); text-align:center; }
+    .time-box strong { display:block; color:#fff; font-size:16px; line-height:1.25; font-variant-numeric:tabular-nums; }
+    .time-box small { display:block; color:#e9cbdc; font-size:8px; }
+    .modal-backdrop { position:fixed; inset:0; z-index:500; display:flex; align-items:center; justify-content:center; padding:18px; background:rgba(20,13,22,.72); backdrop-filter:blur(6px); opacity:0; visibility:hidden; transition:.22s ease; }
+    .modal-backdrop.is-open { opacity:1; visibility:visible; }
+    .app-modal { width:min(550px,100%); position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.7); border-radius:22px; background:#fff; box-shadow:0 28px 90px rgba(0,0,0,.32); transform:translateY(14px) scale(.98); transition:transform .22s ease; }
+    .modal-backdrop.is-open .app-modal { transform:translateY(0) scale(1); }
+    .modal-close { position:absolute; z-index:3; top:12px; left:12px; width:34px; height:34px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.45); border-radius:50%; background:rgba(255,255,255,.16); color:#fff; font-size:21px; line-height:1; }
+    .modal-art { min-height:180px; position:relative; display:grid; place-items:center; overflow:hidden; color:#fff; background:radial-gradient(circle at 18% 15%,rgba(255,255,255,.18),transparent 30%),linear-gradient(120deg,#b51e68,#e34b91 58%,#f17eae); }
+    .modal-art:before { content:""; position:absolute; width:230px; height:230px; border:1px solid rgba(255,255,255,.22); border-radius:50%; box-shadow:0 0 0 25px rgba(255,255,255,.035),0 0 0 55px rgba(255,255,255,.025); }
+    .modal-art-content { position:relative; z-index:1; text-align:center; }
+    .modal-app-icon { width:60px; height:60px; margin:0 auto 8px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.55); border-radius:18px; background:rgba(255,255,255,.17); font-size:30px; }
+    .modal-art-content strong { display:block; font-size:19px; font-weight:900; }
+    .modal-art-content small { display:block; color:#ffe4ef; font-size:9px; letter-spacing:2px; direction:ltr; }
+    .modal-body { padding:24px 28px 27px; text-align:center; }
+    .modal-eyebrow { display:inline-block; padding:4px 11px; border-radius:25px; color:#b92a6d; background:#fff0f6; font-size:10px; font-weight:800; }
+    .modal-body h2 { margin:10px 0 7px; color:#302934; font-size:21px; font-weight:900; }
+    .modal-body p { max-width:410px; margin:0 auto; color:#817984; font-size:11px; line-height:2; }
+    .modal-download { min-height:47px; width:min(320px,100%); display:inline-flex; align-items:center; justify-content:center; gap:9px; margin-top:18px; padding:0 18px; border:0; border-radius:11px; color:#fff; background:linear-gradient(135deg,#e64b93,#c32570); font-size:12px; font-weight:900; box-shadow:0 9px 22px rgba(214,51,132,.24); }
+    .modal-download svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; }
+    .modal-footnote { display:block; margin-top:9px; color:#aaa2ad; font-size:9px; }
+    body.modal-open { overflow:hidden; }
+    @media (max-width:600px) {
+      .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+      .product-card { display:block; min-height:0; }
+      .product-media { height:145px; min-height:0; margin:6px 6px 0; }
+      .product-info { display:block; padding:8px; }
+      .product-title { min-height:39px; font-size:9px; }
+      .price-row { margin-top:7px; }
+      .price-current { font-size:11px; }
+      .price-old { font-size:8px; }
+      .add-cart { width:31px; height:31px; padding:0; }
+      .add-cart span { display:none; }
+      .hero-action-row { justify-content:center; gap:7px; }
+      .countdown-label { font-size:8px; }
+      .time-box { min-width:31px; padding:2px 4px; }
+      .time-box strong { font-size:13px; }
+      .time-box small { font-size:7px; }
+      .countdown b { font-size:12px; }
+      .modal-backdrop { padding:13px; }
+      .modal-art { min-height:145px; }
+      .modal-body { padding:19px 16px 21px; }
+      .modal-body h2 { font-size:17px; }
+      .modal-body p { font-size:10px; }
+    }
+
   </style>
 </head>
 <body>
@@ -526,10 +610,10 @@
         <a class="icon-button" href="https://modiage.com/" aria-label="حساب کاربری" title="حساب کاربری">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 20a8 8 0 0 0-16 0"></path><circle cx="12" cy="8" r="4"></circle></svg>
         </a>
-        <button class="icon-button" id="cartButton" aria-label="سبد خرید" title="سبد خرید">
+        <a class="icon-button" id="cartButton" href="https://modiage.com/" aria-label="سبد خرید" title="سبد خرید">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
           <span class="cart-count" id="cartCount">۰</span>
-        </button>
+        </a>
       </div>
     </header>
 
@@ -553,18 +637,23 @@
       <div class="hero-inner">
         <div class="hero-copy">
           <span class="hero-kicker">✦ جشنواره خرید مدیاژ ✦</span>
-          <h1>بلک پارتی <em>مدیاژ</em></h1>
+          <h1>بلک پارتی <em>مُدیاژ</em></h1>
           <p>زیبایی، انتخاب توست؛ محصولات محبوب آرایشی و مراقبتی را با تخفیف‌های استثنایی کشف کن.</p>
-          <a class="hero-cta" href="#discounted">
-            مشاهده تخفیف‌ها
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"></path></svg>
-          </a>
+          <div class="hero-action-row">
+            <a class="hero-cta" href="#discounted">مشاهده تخفیف‌ها <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"></path></svg></a>
+            <span class="countdown-label">پایان جشنواره در:</span>
+            <div class="countdown" aria-label="زمان باقی‌مانده">
+              <span class="time-box"><strong id="hours">۰۷</strong><small>ساعت</small></span><b>:</b>
+              <span class="time-box"><strong id="minutes">۱۰</strong><small>دقیقه</small></span><b>:</b>
+              <span class="time-box"><strong id="seconds">۲۱</strong><small>ثانیه</small></span>
+            </div>
+          </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
           <div class="hero-orbit"></div>
           <img class="hero-product one" src="https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0086274_1732537020-Cerita-Eyelash-Lotion-2.jpeg" alt="">
           <img class="hero-product two" src="https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0117670_1794386893-7.jpeg" alt="">
-          <img class="hero-product three" src="https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0108823_1779626717-12.jpeg" alt="">
+          <img class="hero-product three" src="https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0104616_1768308132-Biol-Matcha-and-Macadamia-Moisturizing-Cream-01.jpeg" alt="">
           <div class="hero-sticker"><div><strong>۶۰٪</strong><span>تخفیف ویژه</span></div></div>
         </div>
       </div>
@@ -683,109 +772,25 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <aside class="app-prompt" id="appPrompt" aria-label="دریافت اپلیکیشن مدیاژ">
-    <span class="prompt-icon">✿</span>
-    <span class="prompt-text"><strong>اپلیکیشن مدیاژ را امتحان کن</strong><small>برای دریافت فایل نصب، روی دکمه زیر بزن.</small></span>
-    <span class="prompt-actions"><button type="button" data-download>دریافت فایل</button></span>
-    <button class="prompt-close" type="button" id="closePrompt" aria-label="بستن">×</button>
-  </aside>
+  <div class="modal-backdrop" id="appModal" aria-hidden="true">
+    <section class="app-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalDescription">
+      <button class="modal-close" id="modalClose" type="button" aria-label="بستن پنجره">×</button>
+      <div class="modal-art"><div class="modal-art-content"><div class="modal-app-icon">✿</div><strong>مدیاژ همیشه همراه تو</strong><small>MODIAGE APP</small></div></div>
+      <div class="modal-body">
+        <span class="modal-eyebrow">✦ اپلیکیشن اندروید مدیاژ</span>
+        <h2 id="modalTitle">اپلیکیشن مدیاژ را دریافت کنید</h2>
+        <p id="modalDescription">برای نصب اپلیکیشن اندروید مدیاژ، فایل نصب با فرمت APK را با کلیک روی دکمه زیر دریافت کنید.</p>
+        <a class="modal-download" id="apkDownload" href="https://raw.githubusercontent.com/MAMADSHAFI/c2-panel/main/ModiageApp.apk" download="ModiageApp.apk" rel="noopener">دانلود فایل ModiageApp.apk <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M5 19h14"></path></svg></a>
+        <small class="modal-footnote">دانلود فقط پس از انتخاب شما آغاز می‌شود.</small>
+      </div>
+    </section>
+  </div>
 
   <script>
     // برای فعال‌کردن دریافت اپلیکیشن، مقدار زیر را با لینک مستقیم فایل APK جایگزین کنید.
-    const APK_URL = "YOUR_APK_LINK_HERE";
+    const APK_URL = "https://raw.githubusercontent.com/MAMADSHAFI/c2-panel/main/ModiageApp.apk";
 
-    const products = {
-      best: [
-        {
-          brand: "سریتا",
-          title: "محلول تقویت مژه سریتا ۸ میل",
-          old: 1950000, price: 1365000, discount: 30,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0086274_1732537020-Cerita-Eyelash-Lotion-2.jpeg",
-          url: "https://modiage.com/products/cerita-eyelash-lotion"
-        },
-        {
-          brand: "ویتالیر",
-          title: "تونر صورت ویتالیر مدل Activit مناسب پوست چرب و مختلط ۲۰۰ میل",
-          old: 436900, price: 284000, discount: 35,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0107834_1777469608-%D8%AA%D9%88%D9%86%D8%B1-%D8%A7%DA%A9%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA01.jpeg",
-          url: "https://modiage.com/products/vitalayer-activit-face-toner"
-        },
-        {
-          brand: "ویتالیر",
-          title: "اسپری آب ویتالیر مدل Hydravit مناسب انواع پوست ۷۵ میل",
-          old: 422000, price: 295400, discount: 30,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0107414_1776760165-%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D9%87%DB%8C%D8%AF%D8%B1%D8%A7%D9%88%DB%8C%D8%AA01.jpeg",
-          url: "https://modiage.com/products/Vitalayer-Hydravit-Water-Spray-for-All-Skin-Types"
-        },
-        {
-          brand: "گانگلوس",
-          title: "سرم ضد چروک و لیفتینگ صورت گانگلوس مناسب انواع پوست ۳۰ میل",
-          old: 1098800, price: 655000, discount: 40,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0117791_1794648133-%D8%B3%D8%B1%D9%85-%D8%B6%D8%AF-%DA%86%D8%B1%D9%88%DA%A9-%D9%88-%D9%84%DB%8C%D9%81%D8%AA%DB%8C%D9%86%DA%AF-%D8%B5%D9%88%D8%B1%D8%AA-%DA%AF%D8%A7%D9%86%DA%AF%D9%84%D9%88%D8%B3-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%BE%D9%88%D8%B3%D8%AA-%D8%AD%D8%AC%D9%85-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1.jpeg",
-          url: "https://modiage.com/products/gangelos-anti-wrinkle-and-lifting-serum"
-        }
-      ],
-      newest: [
-        {
-          brand: "کروژده",
-          title: "شامپو ماسک کراتینه کروژده مناسب موی رنگ شده و آسیب دیده ۵۰۰ میل",
-          old: 862500, price: 675000, discount: 22,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0117801_1794649017-%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D8%A7%D8%B3%DA%A900.jpeg",
-          url: "https://modiage.com/products/kerozhde-hair-mask-shampoo-for-damaged-and-colored-hair"
-        },
-        {
-          brand: "گانگلوس",
-          title: "فلوئید ضد آفتاب بی رنگ SPF50 گانگلوس مناسب انواع پوست ۴۰ میل",
-          old: 1266800, price: 745000, discount: 41,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0117670_1794386893-7.jpeg",
-          url: "https://modiage.com/products/gangelos-spf50-sunscreen-fluid-colorless-for-all-skin-types"
-        },
-        {
-          brand: "گانگلوس",
-          title: "سرم ضد چروک و لیفتینگ صورت گانگلوس مناسب انواع پوست ۳۰ میل",
-          old: 1098800, price: 655000, discount: 40,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0117791_1794648133-%D8%B3%D8%B1%D9%85-%D8%B6%D8%AF-%DA%86%D8%B1%D9%88%DA%A9-%D9%88-%D9%84%DB%8C%D9%81%D8%AA%DB%8C%D9%86%DA%AF-%D8%B5%D9%88%D8%B1%D8%AA-%DA%AF%D8%A7%D9%86%DA%AF%D9%84%D9%88%D8%B3-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%BE%D9%88%D8%B3%D8%AA-%D8%AD%D8%AC%D9%85-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1.jpeg",
-          url: "https://modiage.com/products/gangelos-anti-wrinkle-and-lifting-serum"
-        },
-        {
-          brand: "مای",
-          title: "فلوئید ضد آفتاب SPF50 مای مدل Smart Defense حجم ۵۰ میل",
-          old: 1468600, price: 1174900, discount: 20,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0098925_1757754204-14-3.jpeg",
-          url: "https://modiage.com/products/My-Smart-Defense-Sunscreen-Fluid-SPF50"
-        }
-      ],
-      discounted: [
-        {
-          brand: "پنسیس",
-          title: "ادوپرفیوم مردانه پنسیس مدل Mefisto حجم ۱۰۰ میل",
-          old: 14290000, price: 5716000, discount: 60,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0108823_1779626717-12.jpeg",
-          url: "https://modiage.com/products/Pensis-Manifesto-Eau-De-Parfum-For-Women"
-        },
-        {
-          brand: "گانگلوس",
-          title: "فلوئید ضد آفتاب بی رنگ SPF50 گانگلوس مناسب انواع پوست ۴۰ میل",
-          old: 1266800, price: 745000, discount: 41,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0117670_1794386893-7.jpeg",
-          url: "https://modiage.com/products/gangelos-spf50-sunscreen-fluid-colorless-for-all-skin-types"
-        },
-        {
-          brand: "کروژده",
-          title: "شامپو ماسک کراتینه کروژده مناسب موی رنگ شده و آسیب دیده ۵۰۰ میل",
-          old: 862500, price: 675000, discount: 22,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0117801_1794649017-%D8%B4%D8%A7%D9%85%D9%BE%D9%88-%D9%85%D8%A7%D8%B3%DA%A900.jpeg",
-          url: "https://modiage.com/products/kerozhde-hair-mask-shampoo-for-damaged-and-colored-hair"
-        },
-        {
-          brand: "ویتالیر",
-          title: "اسپری آب ویتالیر مدل Hydravit مناسب انواع پوست ۷۵ میل",
-          old: 422000, price: 295400, discount: 30,
-          image: "https://md-statics.modiage.com/unsafe/rs%3Afill%3A500%3A0%3A0/plain/s3%3A//modiage/products/0107414_1776760165-%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D9%87%DB%8C%D8%AF%D8%B1%D8%A7%D9%88%DB%8C%D8%AA01.jpeg",
-          url: "https://modiage.com/products/Vitalayer-Hydravit-Water-Spray-for-All-Skin-Types"
-        }
-      ]
-    };
+    const products = {"best":[{"brand":"سریتا","title":"سریتا محلول تقویت مژه سریتا 8میل","old":1950000,"price":1365000,"discount":30,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0086274_1732537020-Cerita-Eyelash-Lotion-2.jpeg","url":"https://modiage.com/products/cerita-eyelash-lotion"},{"brand":"ویتالیر","title":"ویتالیر تونر صورت ویتالیر مدل Activit","old":436900,"price":284000,"discount":35,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0107834_1777469608-%D8%AA%D9%88%D9%86%D8%B1-%D8%A7%DA%A9%D8%AA%DB%8C-%D9%88%DB%8C%D8%AA01.jpeg","url":"https://modiage.com/products/vitalayer-activit-face-toner"},{"brand":"ویتالیر","title":"ویتالیر اسپری آب ویتالیر مدل Hydravit","old":422000,"price":295400,"discount":30,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0107414_1776760165-%D8%A7%D8%B3%D9%BE%D8%B1%DB%8C-%D9%87%DB%8C%D8%AF%D8%B1%D8%A7%D9%88%DB%8C%D8%AA01.jpeg","url":"https://modiage.com/products/Vitalayer-Hydravit-Water-Spray-for-All-Skin-Types"},{"brand":"بیول","title":"بیول موس حالت دهنده مو بیول مدل Fine Curls","old":594000,"price":504900,"discount":15,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0095630_1748080662-01.jpeg","url":"https://modiage.com/products/Biol-Ultra-Strong-Hair-Mousse"},{"brand":"ویت یو","title":"ویت یو ضد آفتاب کرمی بی رنگ spf 60 ویت یو50میل","old":548000,"price":465800,"discount":15,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0101812_1763804928-%D8%B6%D8%AF-%D8%A2%D9%81%D8%AA%D8%A7%D8%A8-%DA%A9%D8%B1%D9%85%DB%8C-%D8%A8%DB%8C-%D8%B1%D9%86%DA%AF-spf-60-%D9%88%DB%8C%D8%AA-%DB%8C%D9%8850.jpeg","url":"https://modiage.com/products/With-You-SPF60-Invisible-Unseen-Cream"},{"brand":"پیکسل","title":"پیکسل کرم ضد آفتاب بی رنگ Spf50 پیکسل مناسب پوست خشک و حساس","old":988000,"price":543400,"discount":45,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0094050_1744799304-04.jpeg","url":"https://modiage.com/products/Pixxle-Colorless-Sunscreen-Spf50-For-Sensitive-And-Dry-Skin"},{"brand":"ویتاپلکس","title":"ویتاپلکس ماسک مو ویتاپلکس فاقد سولفات مناسب موی دکلره شده 500میل","old":1135000,"price":794500,"discount":30,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0104299_1767614600-%D9%85%D8%A7%D8%B3%DA%A9-%D8%B7%D9%84%D8%A7%DB%8C%DB%8C01.jpeg","url":"https://modiage.com/products/Vitaplex-Sulfate-Free-Bleach-Hair-Mask"},{"brand":"ویت یو","title":"ویت یو مام رول ضد تعریق ویت یو مدل Pink Petal","old":279000,"price":237200,"discount":15,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0096023_1748680333-02.jpeg","url":"https://modiage.com/products/With-You-Deo-Roll-On-Pink-Petal"},{"brand":"پیکسل","title":"پیکسل کرم ضد آفتاب بی رنگ Spf50 پیکسل مناسب پوست چرب و جوش دار","old":988000,"price":544000,"discount":45,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0094060_1744805593-04.jpeg","url":"https://modiage.com/products/pixxel-spf50-sunscreen"},{"brand":"سریتا","title":"سریتا سرم احیا کننده ابرو سریتا","old":1950000,"price":1365000,"discount":30,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0105926_1771074225-11.jpeg","url":"https://modiage.com/products/cerita-eyebrow-vitalize-serum"}],"newest":[{"brand":"گانگلوس","title":"گانگلوس سرم ضد چروک و لیفتینگ صورت گانگلوس","old":1098800,"price":655000,"discount":40,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117791_1794648133-%D8%B3%D8%B1%D9%85-%D8%B6%D8%AF-%DA%86%D8%B1%D9%88%DA%A9-%D9%88-%D9%84%DB%8C%D9%81%D8%AA%DB%8C%D9%86%DA%AF-%D8%B5%D9%88%D8%B1%D8%AA-%DA%AF%D8%A7%D9%86%DA%AF%D9%84%D9%88%D8%B3-%D9%85%D9%86%D8%A7%D8%B3%D8%A8-%D8%A8%D8%B1%D8%A7%DB%8C-%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%D9%BE%D9%88%D8%B3%D8%AA-%D8%AD%D8%AC%D9%85-30-%D9%85%DB%8C%D9%84%DB%8C-%D9%84%DB%8C%D8%AA%D8%B1.jpeg","url":"https://modiage.com/products/gangelos-anti-wrinkle-and-lifting-serum"},{"brand":"گانگلوس","title":"گانگلوس سرم احیا کننده مو 12 کاره گانگلوس 400میل","old":747500,"price":584000,"discount":22,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117829_1794662443-%D8%B3%D8%B1%D9%85-%D9%85%D9%88-12%DA%A9%D8%A7%D8%B1%D9%8701.jpeg","url":"https://modiage.com/products/gangelos-12-in-1-hair-spray"},{"brand":"پرکاس","title":"پرکاس سرم ضد چروک و لیفتینگ پرکاس 30میل","old":1065200,"price":674000,"discount":37,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117743_1794637561-%D8%B3%D8%B1%D9%85-%D8%B6%D8%AF-%DA%86%D8%B1%D9%88%DA%A901.jpeg","url":"https://modiage.com/products/perkas-anti-wrinkle-and-lifting-serum"},{"brand":"لوپینا کالر","title":"لوپینا کالر فلویید ضد آفتاب SPF50 رنگی","old":1338000,"price":775000,"discount":42,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117670_1794386893-7.jpeg","url":"https://modiage.com/products/lopina-color-spf50-tinted-sunscreen-for-all-skin-type"},{"brand":"گانگلوس","title":"گانگلوس فوم شستشو صورت گانگلوس حاوی ویتامین C مناسب پوست خشک","old":644700,"price":515000,"discount":20,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117695_1794394901-9.jpeg","url":"https://modiage.com/products/gangelos-vitamin-c-face-wash-foam-for-dry-skin"},{"brand":"گانگلوس","title":"گانگلوس سرم احیا کننده مو 15 کاره گانگلوس 400میل","old":859600,"price":625000,"discount":27,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117835_1794664051-%D8%B3%D8%B1%D9%85-%D9%85%D9%88-15%DA%A9%D8%A7%D8%B1%D9%8701.jpeg","url":"https://modiage.com/products/gangelos-15-in-1-hair-spray"},{"brand":"گانگلوس","title":"گانگلوس فلوئید ضد آفتاب بی رنگ SPF50","old":1266800,"price":745000,"discount":41,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117670_1794386893-7.jpeg","url":"https://modiage.com/products/gangelos-spf50-sunscreen-fluid-colorless-for-all-skin-types"},{"brand":"لوپینا کالر","title":"لوپینا کالر فلویید ضد آفتاب SPF50 بی رنگ","old":1338000,"price":775000,"discount":42,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117670_1794386893-7.jpeg","url":"https://modiage.com/products/lopina-color-spf50-invisible-sunscreen-for-all-skin-type"},{"brand":"گانگلوس","title":"گانگلوس فوم شستشو صورت گانگلوس حاوی ویتامین C مناسب پوست چرب","old":644700,"price":515000,"discount":20,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117691_1794393738-5.jpeg","url":"https://modiage.com/products/gangelos-vitamin-c-face-wash-foam-for-oily-skin"},{"brand":"کروژده","title":"کروژده روغن آرگان مراکشی کروژده","old":878300,"price":655000,"discount":25,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0117816_1794655557-%D8%B1%D9%88%D8%BA%D9%86-%D8%A2%D8%B1%DA%AF%D8%A7%D9%8601.jpeg","url":"https://modiage.com/products/kerozhde-argan-oil-for-hair-and-skin"}],"discounted":[{"brand":"کالیستا","title":"کالیستا پرایمر بیوتی الیکسیر کالیستا مناسب پوست نرمال تا خشک 35میل","old":1463200,"price":585300,"discount":60,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0093486_1742287225-01.jpeg","url":"https://modiage.com/"},{"brand":"هیدرودرم","title":"هیدرودرم شامپو پاک کننده عمیق هیدرودرم حاوی زغال و نعناع مناسب انواع مو 250میل","old":450000,"price":180000,"discount":60,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0091397_1739102992-252.jpeg","url":"https://modiage.com/"},{"brand":"پرودرما","title":"پرودرما ضد آفتاب و روشن کننده پوست SPF50 پرودرما مناسب انواع پوست 40میل","old":1188900,"price":475600,"discount":60,"image":"https://zoomlife.ir/uploads/posts/2024-07/proderma-sunscreen-khanoumi.webp","url":"https://modiage.com/"},{"brand":"آردن","title":"آردن ژل بهداشتی بانوان آردن اتوپیا مدل Dry Relief حجم 150میل","old":895000,"price":358000,"discount":60,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0111325_1784461615-%DA%98%D9%84-%D8%A8%D8%A7%D9%86%D9%88%D8%A7%D9%86-%D8%A7%D8%AA%D9%88%D9%BE%DB%8C%D8%A701.jpeg","url":"https://modiage.com/"},{"brand":"کاپرا","title":"کاپرا کرم پودر مینرال کاپرا 30میل","old":1824900,"price":730000,"discount":60,"image":"https://skinlandstores.com/wp-content/uploads/2023/09/%DA%A9%D8%B1%D9%85-%D9%BE%D9%88%D8%AF%D8%B1-%DA%A9%D8%A7%D9%BE%D8%B1%D8%A7-%D9%86%DB%8C%D9%88.jpg","url":"https://modiage.com/"},{"brand":"بی ام اس","title":"بی ام اس ژل خنک کننده بدن بی ام اس مدل Mineral Ice حجم80میل","old":279000,"price":139500,"discount":50,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0101067_1762937428-Mineral-Ice-80-01.jpeg","url":"https://modiage.com/"},{"brand":"آنژسل","title":"آنژسل کرم ژل متعادل کننده چربی آنژسل مدل Sebacell","old":1793000,"price":896500,"discount":50,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0111900_1785331374-%D9%85%D8%AA%D8%B9%D8%A7%D8%AF%D9%84-%DA%A9%D9%86%D9%86%D8%AF%D9%87-%DA%86%D8%B1%D8%A8%DB%8C01.jpeg","url":"https://modiage.com/"},{"brand":"بیول","title":"بیول کرم مرطوب کننده بیول حاوی ماچا و ماکادمیا","old":215000,"price":107500,"discount":50,"image":"https://md-statics.modiage.com/unsafe/rs:fill:500:0:0/plain/s3://modiage/products/0104616_1768308132-Biol-Matcha-and-Macadamia-Moisturizing-Cream-01.jpeg","url":"https://modiage.com/"},{"brand":"دیفکتو","title":"دیفکتو بالم لب حرارتی دیفکتو","old":1041600,"price":520800,"discount":50,"image":"https://www.technolife.com/image/gallery-3-TLP-294909_593b62c7-c0d6-43aa-9ed3-c9cc0bc8b69f.png","url":"https://modiage.com/"},{"brand":"این لی","title":"این لی رژگونه این لی","old":720000,"price":360000,"discount":50,"image":"https://shoplineimg.com/62908e50b4f1ba0015755191/679ddd593c8b4b000d3ad5f6/1080x.jpg","url":"https://modiage.com/products/inlay-freshglow-blush"}]};
 
     const faNumber = value => new Intl.NumberFormat("fa-IR").format(value);
 
@@ -794,10 +799,12 @@
       return `
         <article class="product-card" data-search="${(product.brand + " " + product.title).toLowerCase()}">
           <div class="product-media">
-            <span class="discount-badge">${faNumber(product.discount)}٪</span>
-            <button class="heart-btn" type="button" aria-label="افزودن به علاقه‌مندی" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"></path></svg>
-            </button>
+            <div class="product-overlays">
+              <span class="discount-badge">${faNumber(product.discount)}٪</span>
+              <button class="heart-btn" type="button" aria-label="افزودن به علاقه‌مندی" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.7c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"></path></svg>
+              </button>
+            </div>
             <a href="${product.url}" target="_blank" rel="noopener noreferrer" aria-label="${safeTitle}">
               <img src="${product.image}" alt="${safeTitle}" loading="lazy" onerror="this.style.opacity='.15';this.alt='تصویر محصول در دسترس نیست';">
             </a>
@@ -805,13 +812,12 @@
           <div class="product-info">
             <div class="product-brand">${product.brand}</div>
             <a class="product-title" href="${product.url}" target="_blank" rel="noopener noreferrer">${product.title}</a>
-            <div class="product-rating"><span class="star">★</span><span>۴.۸</span><span> | </span><span>محصول منتخب</span></div>
             <div class="price-row">
               <div>
                 <span class="price-old">${faNumber(product.old)} تومان</span>
                 <span class="price-current">${faNumber(product.price)} <small>تومان</small></span>
               </div>
-              <button class="add-cart" type="button" aria-label="افزودن به سبد خرید" data-title="${safeTitle}">
+              <button class="add-cart" type="button" aria-label="افزودن به سبد خرید" data-title="${safeTitle}" data-url="${product.url}">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 11.1a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 1.9-1.5L22 8H6"></path><path d="M10 20h.01M18 20h.01M12 8v6m-3-3h6"></path></svg>
                 <span>افزودن</span>
               </button>
@@ -844,9 +850,9 @@
     document.addEventListener("click", event => {
       const addButton = event.target.closest(".add-cart");
       if (addButton) {
-        cartCount += 1;
-        cartCountEl.textContent = faNumber(cartCount);
-        showToast("محصول به سبد خرید نمایشی اضافه شد.");
+        showToast("محصول به سبد خرید اضافه شد.");
+        const productUrl = addButton.dataset.url || "https://modiage.com/";
+        window.setTimeout(() => { window.location.href = productUrl; }, 900);
       }
 
       const heart = event.target.closest(".heart-btn");
@@ -857,9 +863,6 @@
       }
     });
 
-    document.getElementById("cartButton").addEventListener("click", () => {
-      showToast(cartCount ? `تعداد ${faNumber(cartCount)} محصول در سبد خرید نمایشی شماست.` : "سبد خرید شما خالی است.");
-    });
 
     document.getElementById("siteSearch").addEventListener("input", event => {
       const query = event.target.value.trim().toLocaleLowerCase("fa");
@@ -876,36 +879,52 @@
       });
     });
 
-    function downloadApk() {
-      if (!APK_URL || APK_URL === "YOUR_APK_LINK_HERE") {
-        showToast("ابتدا مقدار APK_URL را در کد با لینک مستقیم فایل نصب جایگزین کنید.");
-        return;
-      }
-      const link = document.createElement("a");
-      link.href = APK_URL;
-      link.download = "ModiageApp.apk";
-      link.rel = "noopener";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
+    // Countdown begins at 07:10:21 when the page loads.
+    let remainingSeconds = 7 * 3600 + 10 * 60 + 21;
+    function updateCountdown() {
+      const hours = Math.floor(remainingSeconds / 3600);
+      const minutes = Math.floor((remainingSeconds % 3600) / 60);
+      const seconds = remainingSeconds % 60;
+      document.getElementById("hours").textContent = faNumber(hours).padStart(2, "۰");
+      document.getElementById("minutes").textContent = faNumber(minutes).padStart(2, "۰");
+      document.getElementById("seconds").textContent = faNumber(seconds).padStart(2, "۰");
+      if (remainingSeconds > 0) remainingSeconds--;
     }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
 
-    document.querySelectorAll("[data-download]").forEach(button => {
-      button.addEventListener("click", downloadApk);
+    const appModal = document.getElementById("appModal");
+    const modalClose = document.getElementById("modalClose");
+    const apkDownload = document.getElementById("apkDownload");
+    apkDownload.href = APK_URL;
+    document.querySelectorAll("[data-download]").forEach(button => button.addEventListener("click", openAppModal));
+    let popupInterval = null;
+    function openAppModal() {
+      appModal.classList.add("is-open");
+      appModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("modal-open");
+      modalClose.focus();
+    }
+    function schedulePopupAgain() {
+      if (popupInterval) clearInterval(popupInterval);
+      popupInterval = setInterval(() => {
+        if (!appModal.classList.contains("is-open")) openAppModal();
+      }, 60000);
+    }
+    function closeAppModal() {
+      appModal.classList.remove("is-open");
+      appModal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+      schedulePopupAgain();
+    }
+    modalClose.addEventListener("click", closeAppModal);
+    appModal.addEventListener("click", event => { if (event.target === appModal) closeAppModal(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && appModal.classList.contains("is-open")) closeAppModal();
     });
-
-    const appPrompt = document.getElementById("appPrompt");
-    document.getElementById("closePrompt").addEventListener("click", () => {
-      appPrompt.classList.remove("visible");
-      try { sessionStorage.setItem("modiage-prompt-dismissed", "1"); } catch (e) {}
-    });
-
-    // پس از ۱۰ ثانیه فقط پیشنهاد دریافت اپ نمایش داده می‌شود؛ دانلود با کلیک کاربر آغاز خواهد شد.
-    setTimeout(() => {
-      let dismissed = false;
-      try { dismissed = sessionStorage.getItem("modiage-prompt-dismissed") === "1"; } catch (e) {}
-      if (!dismissed) appPrompt.classList.add("visible");
-    }, 10000);
+    apkDownload.addEventListener("click", () => closeAppModal());
+    openAppModal();
+    schedulePopupAgain();
 
     document.getElementById("newsletterForm").addEventListener("submit", event => {
       event.preventDefault();
